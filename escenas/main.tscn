@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2ivv3gvdsrpr"]
 
 [ext_resource type="Script" uid="uid://b6f62aa5p4qb0" path="res://escenas/jugador.gd" id="1_d7u15"]
+[ext_resource type="Script" uid="uid://du2uvk3w3vbyg" path="res://escenas/hoguera.gd" id="2_0kxa1"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_6kal1"]
 size = Vector2(40, 40)
@@ -12,6 +13,107 @@ albedo_color = Color(0.3372549, 0.42745098, 0.15686275, 1)
 size = Vector3(40, 2, 40)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6kal1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6kal1"]
+height = 1.0
+radius = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6kal1"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wuthm"]
+albedo_color = Color(0.2732458, 0.11381697, 0.042871527, 1)
+
+[sub_resource type="Gradient" id="Gradient_d7u15"]
+offsets = PackedFloat32Array(0, 0.50653595, 1)
+colors = PackedColorArray(1, 0.8666667, 0.26666668, 1, 1, 0.4, 0, 1, 0.6666667, 0.06666667, 0, 0.18431373)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8rre6"]
+gradient = SubResource("Gradient_d7u15")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6kal1"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 1.5, 0)
+scale_min = 0.29999998
+scale_max = 0.59999996
+color_ramp = SubResource("GradientTexture1D_8rre6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_by12c"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_wuthm"]
+material = SubResource("StandardMaterial3D_by12c")
+
+[sub_resource type="Gradient" id="Gradient_jumxm"]
+offsets = PackedFloat32Array(0, 0.50653595, 1)
+colors = PackedColorArray(1, 0.8666667, 0.26666668, 1, 1, 0.4, 0, 1, 0.6666667, 0.06666667, 0, 0.18431373)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_26pgj"]
+gradient = SubResource("Gradient_jumxm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dkga6"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 2.0
+initial_velocity_max = 3.5
+gravity = Vector3(0, 0.5, 0)
+scale_min = 0.04
+scale_max = 0.08
+color_ramp = SubResource("GradientTexture1D_26pgj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8p2b"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_o8odp"]
+material = SubResource("StandardMaterial3D_a8p2b")
+size = Vector2(0.08, 0.08)
+
+[sub_resource type="Gradient" id="Gradient_0kxa1"]
+offsets = PackedFloat32Array(0.003267974, 0.50653595, 1)
+colors = PackedColorArray(0.33333334, 0.33333334, 0.33333334, 0.39215687, 0.33333334, 0.33333334, 0.33333334, 0.19607843, 0.53333336, 0.53333336, 0.53333336, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jumxm"]
+gradient = SubResource("Gradient_0kxa1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_26pgj"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0.8, 0)
+scale_min = 0.29999998
+scale_max = 0.59999996
+scale_over_velocity_min = 0.59999996
+scale_over_velocity_max = 1.1999999
+color_ramp = SubResource("GradientTexture1D_jumxm")
+
+[sub_resource type="QuadMesh" id="QuadMesh_dkga6"]
+material = SubResource("StandardMaterial3D_by12c")
+size = Vector2(0.8, 0.8)
 
 [node name="Main" type="Node3D" unique_id=52475768]
 
@@ -40,3 +142,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Jugador/Camera3D" unique_id=1708167639]
 target_position = Vector3(0, 0, -4)
+
+[node name="Hoguera" type="StaticBody3D" parent="." unique_id=474458931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+script = ExtResource("2_0kxa1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hoguera" unique_id=2078473934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_6kal1")
+
+[node name="Tronco1" type="MeshInstance3D" parent="Hoguera" unique_id=1279220949]
+transform = Transform3D(-3.961597e-08, -0.90630776, 0.42261827, 1, -4.371139e-08, 0, 1.8473232e-08, 0.42261827, 0.90630776, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_6kal1")
+surface_material_override/0 = SubResource("StandardMaterial3D_wuthm")
+
+[node name="Tronco2" type="MeshInstance3D" parent="Hoguera" unique_id=450893674]
+transform = Transform3D(-3.5806274e-08, -0.819152, -0.5735764, 1, -4.3711385e-08, 0, -2.5071824e-08, -0.5735764, 0.819152, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_6kal1")
+surface_material_override/0 = SubResource("StandardMaterial3D_wuthm")
+
+[node name="LuzFuego" type="OmniLight3D" parent="Hoguera" unique_id=1396876707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+light_color = Color(1, 0.6039216, 0.23529412, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="Fuego" type="GPUParticles3D" parent="Hoguera" unique_id=1772113021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+amount = 40
+lifetime = 0.8
+process_material = SubResource("ParticleProcessMaterial_6kal1")
+draw_pass_1 = SubResource("QuadMesh_wuthm")
+
+[node name="Chispas" type="GPUParticles3D" parent="Hoguera" unique_id=1437387597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+amount = 15
+lifetime = 1.2
+process_material = SubResource("ParticleProcessMaterial_dkga6")
+draw_pass_1 = SubResource("QuadMesh_o8odp")
+
+[node name="Humo" type="GPUParticles3D" parent="Hoguera" unique_id=1140706471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+amount = 25
+lifetime = 2.5
+trail_lifetime = 0.01
+process_material = SubResource("ParticleProcessMaterial_26pgj")
+draw_pass_1 = SubResource("QuadMesh_dkga6")

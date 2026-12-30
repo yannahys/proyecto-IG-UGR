@@ -52,3 +52,10 @@ func _physics_process(delta: float) -> void:
 
 	# Mueve el CharacterBody3D respetando colisiones y deslizamiento
 	move_and_slide()
+	
+	# Comprobamos si el RayCast3D choca con un objeto interactuable al pulsar [E]
+	if Input.is_action_just_pressed("interactuar") and rayo.is_colliding():
+		var objeto = rayo.get_collider()
+		# Buena práctica vista en clase: comprobar validez antes de llamar al método
+		if is_instance_valid(objeto) and objeto.has_method("alternar"):
+			objeto.alternar()
