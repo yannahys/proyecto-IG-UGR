@@ -124,6 +124,7 @@ shadow_enabled = true
 [node name="Suelo" type="StaticBody3D" parent="." unique_id=2109223536]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo" unique_id=1706999803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0003941059, 0.001512289, -0.0017557144)
 mesh = SubResource("PlaneMesh_6kal1")
 surface_material_override/0 = SubResource("StandardMaterial3D_8rre6")
 
@@ -177,6 +178,7 @@ draw_pass_1 = SubResource("QuadMesh_wuthm")
 
 [node name="Chispas" type="GPUParticles3D" parent="Hoguera" unique_id=1437387597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+visible = false
 amount = 15
 lifetime = 1.2
 process_material = SubResource("ParticleProcessMaterial_dkga6")
@@ -184,6 +186,7 @@ draw_pass_1 = SubResource("QuadMesh_o8odp")
 
 [node name="Humo" type="GPUParticles3D" parent="Hoguera" unique_id=1140706471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+visible = false
 amount = 25
 lifetime = 2.5
 trail_lifetime = 0.01
