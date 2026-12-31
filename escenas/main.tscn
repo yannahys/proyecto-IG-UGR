@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b6f62aa5p4qb0" path="res://escenas/jugador.gd" id="1_d7u15"]
 [ext_resource type="Script" uid="uid://du2uvk3w3vbyg" path="res://escenas/hoguera.gd" id="2_0kxa1"]
+[ext_resource type="Script" uid="uid://c4bmqs8trk5sl" path="res://escenas/hub.gd" id="3_jumxm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4pccv"]
 resource_name = "mat20"
@@ -6741,10 +6742,63 @@ draw_pass_1 = SubResource("QuadMesh_dkga6")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=275149378]
 environment = SubResource("Environment_6kal1")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=745441976]
+[node name="Nieve" type="GPUParticles3D" parent="." unique_id=745441976]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -5)
 amount = 300
 lifetime = 5.0
 preprocess = 3.0
 process_material = SubResource("ParticleProcessMaterial_8rre6")
 draw_pass_1 = SubResource("QuadMesh_2u0cx")
+
+[node name="HUB" type="CanvasLayer" parent="." unique_id=1055512273 node_paths=PackedStringArray("sol", "world_env", "nieve")]
+script = ExtResource("3_jumxm")
+sol = NodePath("../Sol")
+world_env = NodePath("../WorldEnvironment")
+nieve = NodePath("../Nieve")
+
+[node name="EtiquedaDeAyuda" type="Label" parent="HUB" unique_id=134673055]
+offset_left = 16.0
+offset_top = 610.0
+offset_right = 356.0
+offset_bottom = 638.0
+text = "[E] Hoguera | [Tab] Controles | [Esc] Ratón"
+
+[node name="PanelControles" type="PanelContainer" parent="HUB" unique_id=1383311858]
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 48.0
+offset_bottom = 47.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUB/PanelControles" unique_id=2071884364]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUB/PanelControles/VBoxContainer" unique_id=946869964]
+layout_mode = 2
+text = "Hora del día"
+
+[node name="SliderHora" type="HSlider" parent="HUB/PanelControles/VBoxContainer" unique_id=303141064]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.15
+
+[node name="CheckNieve" type="CheckButton" parent="HUB/PanelControles/VBoxContainer" unique_id=794339580]
+layout_mode = 2
+button_pressed = true
+text = "Nieve"
+
+[node name="CheckNiebla" type="CheckButton" parent="HUB/PanelControles/VBoxContainer" unique_id=299605254]
+layout_mode = 2
+button_pressed = true
+text = "Niebla"
+
+[node name="CheckGlow" type="CheckButton" parent="HUB/PanelControles/VBoxContainer" unique_id=1482322986]
+layout_mode = 2
+button_pressed = true
+text = "Bloom (Glow)"
+
+[node name="CheckSSAO" type="CheckButton" parent="HUB/PanelControles/VBoxContainer" unique_id=123189486]
+layout_mode = 2
+button_pressed = true
+text = "SSAO (Oclusión Ambiental)"
